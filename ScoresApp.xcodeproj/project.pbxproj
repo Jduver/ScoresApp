@@ -6,17 +6,36 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4B3476952EC27B1B00EBE24B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476922EC27B1B00EBE24B /* ContentView.swift */; };
+		4B3476962EC27B1B00EBE24B /* ScoresAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476932EC27B1B00EBE24B /* ScoresAppApp.swift */; };
+		4B3476972EC27B1B00EBE24B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4B3476912EC27B1B00EBE24B /* Assets.xcassets */; };
+		4B34769B2EC2835100EBE24B /* scoresdatatest.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B34769A2EC2835100EBE24B /* scoresdatatest.json */; };
+		4B34769C2EC2835100EBE24B /* scoresdata.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B3476992EC2835100EBE24B /* scoresdata.json */; };
+		4B3476A02EC284B000EBE24B /* Score.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B34769F2EC284B000EBE24B /* Score.swift */; };
+		4B3476A22EC2878300EBE24B /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A12EC2878300EBE24B /* Formatters.swift */; };
+		4B3476A52EC2885100EBE24B /* DataRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A42EC2885100EBE24B /* DataRepository.swift */; };
+		4B3476A72EC28DA100EBE24B /* Repository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A62EC28DA100EBE24B /* Repository.swift */; };
+		4B3476AA2EC28FAF00EBE24B /* ScoresVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A92EC28FAF00EBE24B /* ScoresVM.swift */; };
+		4BF319992EC2979000B456C3 /* DataModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF319982EC2979000B456C3 /* DataModel.swift */; };
+		4BF3199B2EC29CD500B456C3 /* JSONLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF3199A2EC29CD500B456C3 /* JSONLoader.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		4B3476832EC27ABB00EBE24B /* ScoresApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ScoresApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B3476912EC27B1B00EBE24B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4B3476922EC27B1B00EBE24B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4B3476932EC27B1B00EBE24B /* ScoresAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresAppApp.swift; sourceTree = "<group>"; };
+		4B3476992EC2835100EBE24B /* scoresdata.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = scoresdata.json; sourceTree = "<group>"; };
+		4B34769A2EC2835100EBE24B /* scoresdatatest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = scoresdatatest.json; sourceTree = "<group>"; };
+		4B34769F2EC284B000EBE24B /* Score.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Score.swift; sourceTree = "<group>"; };
+		4B3476A12EC2878300EBE24B /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		4B3476A42EC2885100EBE24B /* DataRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataRepository.swift; sourceTree = "<group>"; };
+		4B3476A62EC28DA100EBE24B /* Repository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Repository.swift; sourceTree = "<group>"; };
+		4B3476A92EC28FAF00EBE24B /* ScoresVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresVM.swift; sourceTree = "<group>"; };
+		4BF319982EC2979000B456C3 /* DataModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModel.swift; sourceTree = "<group>"; };
+		4BF3199A2EC29CD500B456C3 /* JSONLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONLoader.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		4B3476852EC27ABB00EBE24B /* ScoresApp */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ScoresApp;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		4B3476802EC27ABB00EBE24B /* Frameworks */ = {
@@ -32,7 +51,7 @@
 		4B34767A2EC27ABB00EBE24B = {
 			isa = PBXGroup;
 			children = (
-				4B3476852EC27ABB00EBE24B /* ScoresApp */,
+				4B3476942EC27B1B00EBE24B /* ScoresApp */,
 				4B3476842EC27ABB00EBE24B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +62,65 @@
 				4B3476832EC27ABB00EBE24B /* ScoresApp.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		4B3476942EC27B1B00EBE24B /* ScoresApp */ = {
+			isa = PBXGroup;
+			children = (
+				4B3476922EC27B1B00EBE24B /* ContentView.swift */,
+				4B3476A82EC28F9A00EBE24B /* ViewModel */,
+				4B3476A32EC2884000EBE24B /* Repository */,
+				4B34769E2EC2849800EBE24B /* Models */,
+				4B3476982EC2833900EBE24B /* Resources */,
+				4B3476912EC27B1B00EBE24B /* Assets.xcassets */,
+				4B3476932EC27B1B00EBE24B /* ScoresAppApp.swift */,
+				4B34769D2EC2835D00EBE24B /* Test */,
+			);
+			path = ScoresApp;
+			sourceTree = "<group>";
+		};
+		4B3476982EC2833900EBE24B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4B3476992EC2835100EBE24B /* scoresdata.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4B34769D2EC2835D00EBE24B /* Test */ = {
+			isa = PBXGroup;
+			children = (
+				4BF319982EC2979000B456C3 /* DataModel.swift */,
+				4B34769A2EC2835100EBE24B /* scoresdatatest.json */,
+			);
+			path = Test;
+			sourceTree = "<group>";
+		};
+		4B34769E2EC2849800EBE24B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				4B34769F2EC284B000EBE24B /* Score.swift */,
+				4B3476A12EC2878300EBE24B /* Formatters.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4B3476A32EC2884000EBE24B /* Repository */ = {
+			isa = PBXGroup;
+			children = (
+				4B3476A62EC28DA100EBE24B /* Repository.swift */,
+				4B3476A42EC2885100EBE24B /* DataRepository.swift */,
+				4BF3199A2EC29CD500B456C3 /* JSONLoader.swift */,
+			);
+			path = Repository;
+			sourceTree = "<group>";
+		};
+		4B3476A82EC28F9A00EBE24B /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				4B3476A92EC28FAF00EBE24B /* ScoresVM.swift */,
+			);
+			path = ViewModel;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -59,9 +137,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				4B3476852EC27ABB00EBE24B /* ScoresApp */,
 			);
 			name = ScoresApp;
 			packageProductDependencies = (
@@ -109,6 +184,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4B34769B2EC2835100EBE24B /* scoresdatatest.json in Resources */,
+				4B34769C2EC2835100EBE24B /* scoresdata.json in Resources */,
+				4B3476972EC27B1B00EBE24B /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +197,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4B3476952EC27B1B00EBE24B /* ContentView.swift in Sources */,
+				4B3476A22EC2878300EBE24B /* Formatters.swift in Sources */,
+				4BF3199B2EC29CD500B456C3 /* JSONLoader.swift in Sources */,
+				4B3476AA2EC28FAF00EBE24B /* ScoresVM.swift in Sources */,
+				4B3476A52EC2885100EBE24B /* DataRepository.swift in Sources */,
+				4B3476A02EC284B000EBE24B /* Score.swift in Sources */,
+				4BF319992EC2979000B456C3 /* DataModel.swift in Sources */,
+				4B3476962EC27B1B00EBE24B /* ScoresAppApp.swift in Sources */,
+				4B3476A72EC28DA100EBE24B /* Repository.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -253,6 +340,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = ScoresApp/Test/scoresdatatest.json;
 				DEVELOPMENT_TEAM = ZS8A7XMWJ4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -285,6 +373,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = ScoresApp/Test/scoresdatatest.json;
 				DEVELOPMENT_TEAM = ZS8A7XMWJ4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
