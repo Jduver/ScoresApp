@@ -19,6 +19,10 @@
 		4B3476AA2EC28FAF00EBE24B /* ScoresVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A92EC28FAF00EBE24B /* ScoresVM.swift */; };
 		4BF319992EC2979000B456C3 /* DataModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF319982EC2979000B456C3 /* DataModel.swift */; };
 		4BF3199B2EC29CD500B456C3 /* JSONLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF3199A2EC29CD500B456C3 /* JSONLoader.swift */; };
+		4BF319A32EC3BD0700B456C3 /* ScoreRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF319A22EC3BD0700B456C3 /* ScoreRow.swift */; };
+		4BF319A52EC3D6ED00B456C3 /* AddScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF319A42EC3D6ED00B456C3 /* AddScoreView.swift */; };
+		4BF319A72EC3DE1C00B456C3 /* CloseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF319A62EC3DE1C00B456C3 /* CloseButton.swift */; };
+		4BF319A92EC3E32A00B456C3 /* InsertButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF319A82EC3E32A00B456C3 /* InsertButton.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,6 +39,10 @@
 		4B3476A92EC28FAF00EBE24B /* ScoresVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresVM.swift; sourceTree = "<group>"; };
 		4BF319982EC2979000B456C3 /* DataModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModel.swift; sourceTree = "<group>"; };
 		4BF3199A2EC29CD500B456C3 /* JSONLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONLoader.swift; sourceTree = "<group>"; };
+		4BF319A22EC3BD0700B456C3 /* ScoreRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreRow.swift; sourceTree = "<group>"; };
+		4BF319A42EC3D6ED00B456C3 /* AddScoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddScoreView.swift; sourceTree = "<group>"; };
+		4BF319A62EC3DE1C00B456C3 /* CloseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloseButton.swift; sourceTree = "<group>"; };
+		4BF319A82EC3E32A00B456C3 /* InsertButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsertButton.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -68,6 +76,8 @@
 			isa = PBXGroup;
 			children = (
 				4B3476922EC27B1B00EBE24B /* ContentView.swift */,
+				4BF319A42EC3D6ED00B456C3 /* AddScoreView.swift */,
+				4BF319A12EC3BD0000B456C3 /* Components */,
 				4B3476A82EC28F9A00EBE24B /* ViewModel */,
 				4B3476A32EC2884000EBE24B /* Repository */,
 				4B34769E2EC2849800EBE24B /* Models */,
@@ -121,6 +131,16 @@
 				4B3476A92EC28FAF00EBE24B /* ScoresVM.swift */,
 			);
 			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		4BF319A12EC3BD0000B456C3 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				4BF319A22EC3BD0700B456C3 /* ScoreRow.swift */,
+				4BF319A62EC3DE1C00B456C3 /* CloseButton.swift */,
+				4BF319A82EC3E32A00B456C3 /* InsertButton.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -202,9 +222,13 @@
 				4BF3199B2EC29CD500B456C3 /* JSONLoader.swift in Sources */,
 				4B3476AA2EC28FAF00EBE24B /* ScoresVM.swift in Sources */,
 				4B3476A52EC2885100EBE24B /* DataRepository.swift in Sources */,
+				4BF319A52EC3D6ED00B456C3 /* AddScoreView.swift in Sources */,
+				4BF319A72EC3DE1C00B456C3 /* CloseButton.swift in Sources */,
+				4BF319A32EC3BD0700B456C3 /* ScoreRow.swift in Sources */,
 				4B3476A02EC284B000EBE24B /* Score.swift in Sources */,
 				4BF319992EC2979000B456C3 /* DataModel.swift in Sources */,
 				4B3476962EC27B1B00EBE24B /* ScoresAppApp.swift in Sources */,
+				4BF319A92EC3E32A00B456C3 /* InsertButton.swift in Sources */,
 				4B3476A72EC28DA100EBE24B /* Repository.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -349,6 +373,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -382,6 +407,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
