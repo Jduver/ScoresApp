@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Score: Codable, Identifiable {
+struct Score: Codable, Identifiable, Hashable {
     let id: Int
     let title: String
     let composer: String
@@ -15,6 +15,12 @@ struct Score: Codable, Identifiable {
     let length: Double
     let cover: String
     let tracks: [String]
+}
+
+struct Composer: Identifiable {
+    let id = UUID()
+    let composer: String
+    let scores: [Score]
 }
 
 #if DEBUG

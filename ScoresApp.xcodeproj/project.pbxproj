@@ -17,6 +17,10 @@
 		4B3476A52EC2885100EBE24B /* DataRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A42EC2885100EBE24B /* DataRepository.swift */; };
 		4B3476A72EC28DA100EBE24B /* Repository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A62EC28DA100EBE24B /* Repository.swift */; };
 		4B3476AA2EC28FAF00EBE24B /* ScoresVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A92EC28FAF00EBE24B /* ScoresVM.swift */; };
+		4BEE08FA2EC512DB00814CF5 /* ScoresSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEE08F92EC512DB00814CF5 /* ScoresSectionView.swift */; };
+		4BEE08FC2EC5189800814CF5 /* ScoreRow2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEE08FB2EC5189800814CF5 /* ScoreRow2.swift */; };
+		4BEE08FE2EC51AB300814CF5 /* ComposerHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEE08FD2EC51AB300814CF5 /* ComposerHeader.swift */; };
+		4BEE09002EC53BE400814CF5 /* ScoreDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEE08FF2EC53BE400814CF5 /* ScoreDetailView.swift */; };
 		4BF319992EC2979000B456C3 /* DataModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF319982EC2979000B456C3 /* DataModel.swift */; };
 		4BF3199B2EC29CD500B456C3 /* JSONLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF3199A2EC29CD500B456C3 /* JSONLoader.swift */; };
 		4BF319A32EC3BD0700B456C3 /* ScoreRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF319A22EC3BD0700B456C3 /* ScoreRow.swift */; };
@@ -37,6 +41,10 @@
 		4B3476A42EC2885100EBE24B /* DataRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataRepository.swift; sourceTree = "<group>"; };
 		4B3476A62EC28DA100EBE24B /* Repository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Repository.swift; sourceTree = "<group>"; };
 		4B3476A92EC28FAF00EBE24B /* ScoresVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresVM.swift; sourceTree = "<group>"; };
+		4BEE08F92EC512DB00814CF5 /* ScoresSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresSectionView.swift; sourceTree = "<group>"; };
+		4BEE08FB2EC5189800814CF5 /* ScoreRow2.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScoreRow2.swift; sourceTree = "<group>"; };
+		4BEE08FD2EC51AB300814CF5 /* ComposerHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerHeader.swift; sourceTree = "<group>"; };
+		4BEE08FF2EC53BE400814CF5 /* ScoreDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreDetailView.swift; sourceTree = "<group>"; };
 		4BF319982EC2979000B456C3 /* DataModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModel.swift; sourceTree = "<group>"; };
 		4BF3199A2EC29CD500B456C3 /* JSONLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONLoader.swift; sourceTree = "<group>"; };
 		4BF319A22EC3BD0700B456C3 /* ScoreRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreRow.swift; sourceTree = "<group>"; };
@@ -76,7 +84,9 @@
 			isa = PBXGroup;
 			children = (
 				4B3476922EC27B1B00EBE24B /* ContentView.swift */,
+				4BEE08F92EC512DB00814CF5 /* ScoresSectionView.swift */,
 				4BF319A42EC3D6ED00B456C3 /* AddScoreView.swift */,
+				4BEE08FF2EC53BE400814CF5 /* ScoreDetailView.swift */,
 				4BF319A12EC3BD0000B456C3 /* Components */,
 				4B3476A82EC28F9A00EBE24B /* ViewModel */,
 				4B3476A32EC2884000EBE24B /* Repository */,
@@ -137,8 +147,10 @@
 			isa = PBXGroup;
 			children = (
 				4BF319A22EC3BD0700B456C3 /* ScoreRow.swift */,
+				4BEE08FB2EC5189800814CF5 /* ScoreRow2.swift */,
 				4BF319A62EC3DE1C00B456C3 /* CloseButton.swift */,
 				4BF319A82EC3E32A00B456C3 /* InsertButton.swift */,
+				4BEE08FD2EC51AB300814CF5 /* ComposerHeader.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -217,11 +229,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4BEE08FE2EC51AB300814CF5 /* ComposerHeader.swift in Sources */,
 				4B3476952EC27B1B00EBE24B /* ContentView.swift in Sources */,
+				4BEE08FC2EC5189800814CF5 /* ScoreRow2.swift in Sources */,
 				4B3476A22EC2878300EBE24B /* Formatters.swift in Sources */,
 				4BF3199B2EC29CD500B456C3 /* JSONLoader.swift in Sources */,
 				4B3476AA2EC28FAF00EBE24B /* ScoresVM.swift in Sources */,
 				4B3476A52EC2885100EBE24B /* DataRepository.swift in Sources */,
+				4BEE08FA2EC512DB00814CF5 /* ScoresSectionView.swift in Sources */,
 				4BF319A52EC3D6ED00B456C3 /* AddScoreView.swift in Sources */,
 				4BF319A72EC3DE1C00B456C3 /* CloseButton.swift in Sources */,
 				4BF319A32EC3BD0700B456C3 /* ScoreRow.swift in Sources */,
@@ -230,6 +245,7 @@
 				4B3476962EC27B1B00EBE24B /* ScoresAppApp.swift in Sources */,
 				4BF319A92EC3E32A00B456C3 /* InsertButton.swift in Sources */,
 				4B3476A72EC28DA100EBE24B /* Repository.swift in Sources */,
+				4BEE09002EC53BE400814CF5 /* ScoreDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -373,7 +389,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -407,7 +423,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

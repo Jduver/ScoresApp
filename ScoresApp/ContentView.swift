@@ -11,18 +11,24 @@ struct ContentView: View {
     @ObservedObject var vm = ScoresVM()
     
     @State private var showInsert = false
-    @State private var detents: PresentationDetent = .fraction(0.20)
+    @State private var detents: PresentationDetent = .medium
+    @State private var searchPresent = false
     
     var body: some View {
         NavigationStack {
-            List {
-                ForEach(vm.scores) { score in
-                    ScoreRow(score: score)
+            VStack {
+                List {
+                    ForEach(vm.scoresFiltered) { score in
+                        ScoreRow(score: score)
+                    }
+                    .onDelete(perform: vm.delete)
                 }
-                .onDelete(perform: vm.delete)
             }
             .listStyle(.grouped)
             .navigationTitle("Scores")
+            .searchable(text: $vm.search,
+                        isPresented: $searchPresent,
+                        prompt: Text("Introduzca el título a buscar"))
             .toolbarButton {
                 showInsert.toggle()
             } label: {
@@ -30,7 +36,7 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showInsert) {
                 AddScoreView()
-                    .presentationDetents([.fraction(0.20), .medium, .large],
+                    .presentationDetents([.medium, .large],
                                          selection: $detents)
                     .presentationDragIndicator(.visible)
                     .presentationBackgroundInteraction(.enabled)
