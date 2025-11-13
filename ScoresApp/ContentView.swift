@@ -16,13 +16,11 @@ struct ContentView: View {
     
     var body: some View {
         NavigationStack {
-            VStack {
-                List {
-                    ForEach(vm.scoresFiltered) { score in
-                        ScoreRow(score: score)
-                    }
-                    .onDelete(perform: vm.delete)
+            List {
+                ForEach(vm.scoresFiltered) { score in
+                    ScoreRow(score: score)
                 }
+                .onDelete(perform: vm.delete)
             }
             .listStyle(.grouped)
             .navigationTitle("Scores")

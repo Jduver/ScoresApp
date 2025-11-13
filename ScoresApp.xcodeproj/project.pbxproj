@@ -17,6 +17,7 @@
 		4B3476A52EC2885100EBE24B /* DataRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A42EC2885100EBE24B /* DataRepository.swift */; };
 		4B3476A72EC28DA100EBE24B /* Repository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A62EC28DA100EBE24B /* Repository.swift */; };
 		4B3476AA2EC28FAF00EBE24B /* ScoresVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3476A92EC28FAF00EBE24B /* ScoresVM.swift */; };
+		4B51CFA32EC679C7005B1803 /* ScoresListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B51CFA22EC679C7005B1803 /* ScoresListView.swift */; };
 		4BEE08FA2EC512DB00814CF5 /* ScoresSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEE08F92EC512DB00814CF5 /* ScoresSectionView.swift */; };
 		4BEE08FC2EC5189800814CF5 /* ScoreRow2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEE08FB2EC5189800814CF5 /* ScoreRow2.swift */; };
 		4BEE08FE2EC51AB300814CF5 /* ComposerHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEE08FD2EC51AB300814CF5 /* ComposerHeader.swift */; };
@@ -41,6 +42,7 @@
 		4B3476A42EC2885100EBE24B /* DataRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataRepository.swift; sourceTree = "<group>"; };
 		4B3476A62EC28DA100EBE24B /* Repository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Repository.swift; sourceTree = "<group>"; };
 		4B3476A92EC28FAF00EBE24B /* ScoresVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresVM.swift; sourceTree = "<group>"; };
+		4B51CFA22EC679C7005B1803 /* ScoresListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresListView.swift; sourceTree = "<group>"; };
 		4BEE08F92EC512DB00814CF5 /* ScoresSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresSectionView.swift; sourceTree = "<group>"; };
 		4BEE08FB2EC5189800814CF5 /* ScoreRow2.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScoreRow2.swift; sourceTree = "<group>"; };
 		4BEE08FD2EC51AB300814CF5 /* ComposerHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerHeader.swift; sourceTree = "<group>"; };
@@ -83,6 +85,7 @@
 		4B3476942EC27B1B00EBE24B /* ScoresApp */ = {
 			isa = PBXGroup;
 			children = (
+				4B51CFA22EC679C7005B1803 /* ScoresListView.swift */,
 				4B3476922EC27B1B00EBE24B /* ContentView.swift */,
 				4BEE08F92EC512DB00814CF5 /* ScoresSectionView.swift */,
 				4BF319A42EC3D6ED00B456C3 /* AddScoreView.swift */,
@@ -232,6 +235,7 @@
 				4BEE08FE2EC51AB300814CF5 /* ComposerHeader.swift in Sources */,
 				4B3476952EC27B1B00EBE24B /* ContentView.swift in Sources */,
 				4BEE08FC2EC5189800814CF5 /* ScoreRow2.swift in Sources */,
+				4B51CFA32EC679C7005B1803 /* ScoresListView.swift in Sources */,
 				4B3476A22EC2878300EBE24B /* Formatters.swift in Sources */,
 				4BF3199B2EC29CD500B456C3 /* JSONLoader.swift in Sources */,
 				4B3476AA2EC28FAF00EBE24B /* ScoresVM.swift in Sources */,

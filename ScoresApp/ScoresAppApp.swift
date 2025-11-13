@@ -11,7 +11,7 @@ import SwiftUI
 struct ScoresAppApp: App {
     var body: some Scene {
         WindowGroup {
-            ScoresSectionView()
+            ScoresListView()
         }
     }
 }
