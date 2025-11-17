@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct ScoresAppApp: App {
+    @StateObject private var vm = ScoresVM()
+    
     var body: some Scene {
         WindowGroup {
             ScoresListView()
+                .environmentObject(vm)
+                .onAppear {
+                    print(URL.documentsDirectory)
+                }
         }
     }
 }

@@ -9,16 +9,21 @@ import Foundation
 
 protocol JSONLoader {
     var url: URL { get }
+    var docURL: URL { get }
 }
 
 extension JSONLoader {
     func load<JSON>(type: JSON.Type) throws -> JSON where JSON: Decodable {
-        let data = try Data(contentsOf: url)
+        var fileURL = url
+        if FileManager.default.fileExists(atPath: docURL.path()) {
+            fileURL = docURL
+        }
+        let data = try Data(contentsOf: fileURL)
         return try JSONDecoder().decode(type, from: data)
     }
     
     func save<JSON>(data: JSON) throws where JSON: Encodable {
         let data = try JSONEncoder().encode(data)
-        try data.write(to: url, options: .atomic)
+        try data.write(to: docURL, options: .atomic)
     }
 }

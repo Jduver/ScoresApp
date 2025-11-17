@@ -17,7 +17,11 @@ enum Ordenacion: String, Identifiable, CaseIterable {
 }
 
 final class ScoresVM: ObservableObject {
-    @Published var scores: [Score]
+    @Published var scores: [Score] {
+        didSet {
+            try? repository.saveScores(scores)
+        }
+    }
     private let repository: DataRepository
     
     @Published var search = ""
@@ -35,6 +39,10 @@ final class ScoresVM: ObservableObject {
         }
     }
     
+    var composerNames: [String] {
+        Set(scores.map(\.composer)).sorted()
+    }
+
     var composers: [Composer] {
         Set(scores.map(\.composer)).sorted().map { composer in
             Composer(composer: composer,
@@ -56,7 +64,7 @@ final class ScoresVM: ObservableObject {
             )
         }
     }
-    
+
     var scoresByComposer: [[Score]] {
         Dictionary(grouping: scores) { score in
             score.composer
@@ -92,6 +100,20 @@ final class ScoresVM: ObservableObject {
     func deletePendingScore() {
         if let scoreToDelete {
             scores.removeAll(where: { $0.id == scoreToDelete.id })
+        }
+    }
+
+    func insert(score: Score) {
+        scores.append(score)
+    }
+
+    func generateNewID() -> Int {
+        (scores.map(\.id).max() ?? 0) + 1
+    }
+    
+    func update(score: Score) {
+        if let index = scores.firstIndex(where: { $0.id == score.id }) {
+            scores[index] = score
         }
     }
 }

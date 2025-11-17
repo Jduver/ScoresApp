@@ -15,24 +15,29 @@ struct ScoreRow: View {
             VStack(alignment: .leading) {
                 Text(score.title)
                     .font(.headline)
+                    .accessibilityLabel("Title: \(score.title)")
                 Text(score.composer)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .accessibilityLabel("Composer: \(score.composer)")
                 HStack {
                     Text(score.yearS)
+                        .accessibilityLabel("Year: \(score.yearS)")
                     Spacer()
                     Text(score.lengthS)
+                        .accessibilityLabel("Length: \(score.lengthS)")
                 }
                 .font(.caption)
                 .padding(.vertical, 2)
             }
             
-            Image(score.cover)
+            Image(decorative: score.cover)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 100)
                 .clipShape(.rect(cornerRadius: 11))
         }
+        .accessibilityElement(children: .combine)
     }
 }
 

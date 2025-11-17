@@ -152,7 +152,7 @@ All views include `#Preview` macros that use `RepositoryTest` to load test data 
 ScoresVM accepts a `DataRepository` in its initializer (defaults to `Repository()`). For previews and testing, inject `RepositoryTest()` instead.
 
 ### Multiple List Implementations
-ScoresSectionView contains four different list implementations (list1, list2, list3, list4) demonstrating various SwiftUI list and scroll view approaches. Currently `list2` is active, which uses `List` with sections and `NavigationLink`.
+ScoresSectionView contains four different list implementations (list1, list2, list3, list4) demonstrating various SwiftUI list and scroll view approaches. The functionality from `list2` was extracted to **ScoresListView**, which is now the main view of the application.
 
 ### Sorting Options
 The `Ordenacion` enum defines sorting modes:
@@ -161,3 +161,97 @@ The `Ordenacion` enum defines sorting modes:
 - `.descended`: Reverse alphabetical (Z-A)
 
 Sorting is applied per-composer in the `composers` computed property.
+
+## Main Application Flow
+
+### ScoresListView (Main View)
+The primary view of the application, extracted from the `list2` implementation of ScoresSectionView:
+- Displays scores grouped by composer in sections
+- Uses `NavigationLink` for type-safe navigation to detail views
+- Includes search functionality with `.searchable()` modifier
+- Provides sorting menu in toolbar (Ninguna/Ascendente/Descendente)
+- Full-screen cover presentation for adding new scores
+- Swipe actions for favoriting (pending implementation)
+- Delete with confirmation alert
+
+### EnvironmentObject Architecture
+The app uses `@EnvironmentObject` for sharing ScoresVM across the view hierarchy:
+- **ScoresAppApp.swift**: Creates `@StateObject private var vm = ScoresVM()` and injects it via `.environmentObject(vm)`
+- **ScoresListView**: Accesses via `@EnvironmentObject private var vm: ScoresVM`
+- **AddScoreView**: Accesses the same instance for inserting new scores
+
+This pattern ensures a single source of truth for scores data across all views.
+
+## Score Detail View
+
+**ScoreDetailView** displays comprehensive information about a selected score:
+- **Section 1**: Score information using `LabeledContent` (title, composer, year, duration)
+- **Section 2**: Cover image centered with fixed size (250x250 max)
+- **Section 3**: Numbered list of all tracks
+- Uses modern formatters from `Formatters.swift` (`yearS`, `lengthS`)
+- Navigation title shows score title in inline mode
+
+## Adding New Scores
+
+### AddScoreView
+Full-screen modal for creating new scores with comprehensive validation:
+
+**Form Structure**:
+1. **Información Básica**: Title (text field) and Composer (picker from existing composers)
+2. **Detalles**: Year and duration in horizontal stack with modern TextField value formatters
+3. **Carátula**: PhotosPicker for selecting images from photo library with preview
+4. **Tracks**: Dynamic list with add/remove functionality
+
+**Toolbar**:
+- Cancel button (left): Uses `role: .cancel` with "xmark" icon
+- Save button (right): Uses `role: .confirm` (iOS 26+) with fallback, "checkmark" icon
+
+**Image Handling**:
+- Uses `PhotosPicker` from PhotosUI (iOS 16+)
+- Automatically optimizes images to 512x512 thumbnails using `preparingThumbnail(of:)` (iOS 15+)
+- Prevents storing high-resolution images from photo library
+- Generates unique cover name with UUID
+
+### AddScoreViewModel
+Manages all business logic for score creation:
+
+**Properties**:
+- Form fields: `title`, `selectedComposer`, `year`, `length`, `tracks`, `coverImage`, `coverImageName`
+- Validation state: `showValidationAlert`, `validationMessage`
+
+**Key Methods**:
+- `validate() -> Bool`: Validates all fields with specific rules
+- `createScore(withID:) -> Score?`: Creates Score object after validation
+- `loadImage() async`: Loads and optimizes image from PhotosPickerItem using `preparingThumbnail(of:)`
+- `addTrack()` / `removeTrack(at:)`: Dynamic track management
+
+**Validation Rules**:
+- Title: Cannot be empty
+- Composer: Must be selected from existing composers
+- Year: Must be between 1900-2100
+- Length: Must be greater than 0
+- Tracks: At least one non-empty track required
+
+### ScoresVM Insertion
+**Methods for adding scores**:
+- `insert(score: Score)`: Appends new score to the scores array
+- `generateNewID() -> Int`: Generates unique ID (max existing ID + 1)
+- `composerNames: [String]`: Computed property providing sorted list of unique composer names
+
+### Image Optimization
+Images selected from the photo library are automatically optimized:
+```swift
+if let thumbnail = originalImage.preparingThumbnail(of: CGSize(width: 512, height: 512)) {
+    self.coverImage = thumbnail
+}
+```
+Uses the modern `preparingThumbnail(of:)` API (iOS 15+) which is the synchronous version that efficiently downsamples images without using deprecated UIGraphicsImageRenderer.
+
+## iOS Version Compatibility
+
+The app uses modern APIs with appropriate fallbacks:
+- **PhotosPicker**: iOS 16+ (no fallback needed as min deployment is 17.5)
+- **preparingThumbnail(of:)**: iOS 15+ (available in all supported versions)
+- **Button role .confirm**: iOS 26+ with fallback to standard button for iOS 17.5-25.x
+- **@Observable**: Used where appropriate with Swift 6 compatibility
+- **TextField(value:format:)**: iOS 15+ for numeric input with modern formatters

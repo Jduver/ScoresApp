@@ -8,8 +8,7 @@
 import SwiftUI
 
 struct ScoresListView: View {
-    @ObservedObject var vm = ScoresVM()
-
+    @EnvironmentObject private var vm: ScoresVM
     @State private var showInsert = false
     @State private var detents: PresentationDetent = .medium
     @State private var searchPresent = false
@@ -32,7 +31,7 @@ struct ScoresListView: View {
                             Button {
 
                             } label: {
-                                Image(systemName: "star")
+                                Label("Hacer favorito", systemImage: "star")
                             }
                             .tint(.yellow)
                         }
@@ -81,24 +80,21 @@ struct ScoresListView: View {
                         isPresented: $searchPresent,
                         prompt: Text("Introduzca el título a buscar"))
             .navigationDestination(for: Score.self) { score in
-                ScoreDetailView(score: score)
+                EditScoreView(vm: EditScoreVM(score: score))
             }
             .toolbarButton {
                 showInsert.toggle()
             } label: {
                 Label("Insertar", systemImage: "plus")
             }
-            .sheet(isPresented: $showInsert) {
+            .fullScreenCover(isPresented: $showInsert) {
                 AddScoreView()
-                    .presentationDetents([.medium, .large],
-                                         selection: $detents)
-                    .presentationDragIndicator(.visible)
-                    .presentationBackgroundInteraction(.enabled)
             }
         }
     }
 }
 
 #Preview {
-    ScoresListView(vm: ScoresVM(repository: RepositoryTest()))
+    ScoresListView()
+        .environmentObject(ScoresVM(repository: RepositoryTest()))
 }
